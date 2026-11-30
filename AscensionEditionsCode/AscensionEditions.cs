@@ -19,11 +19,12 @@ public class AscensionEditions
      {
           private static void Postfix(ProgressSaveManager __instance, SerializableRun serializableRun, bool victory)
           {
-               bool flag1 = serializableRun.Players.Count == 1;
-               bool flag2 = serializableRun.GameMode == GameMode.Daily;
-               bool flag3 = serializableRun.IsCustomGame;
+               bool isSingleplayer = serializableRun.Players.Count == 1;
+               bool isDaily = serializableRun.GameMode == GameMode.Daily;
+               bool isCustomGame = serializableRun.IsCustomGame;
+               bool isDread = serializableRun.GameMode == GameMode.Dread;
                SerializablePlayer? serializablePlayer;
-               if (flag1)
+               if (isSingleplayer)
                {
                     serializablePlayer = serializableRun.Players.First<SerializablePlayer>();
                }
@@ -42,7 +43,7 @@ public class AscensionEditions
                
                
                Dictionary<string,int> cardData = AscensionEditionsFileManager.LoadData();
-               if (!flag2 && !flag3)
+               if (!isDaily && !isCustomGame)
                {
                     string data = "";
                     foreach (ModelId hash in serializablePlayer.Deck
@@ -53,14 +54,19 @@ public class AscensionEditions
 
                          if (victory)
                          {
+                              int ascension = serializableRun.Ascension;
+                              if (isDread)
+                              {
+                                   ascension = 11;
+                              }
                               if (cardData.ContainsKey(hash.ToString()))
                               {
-                                   data += hash + "," + int.Max(serializableRun.Ascension, cardData[hash.ToString()]) + "\n";
+                                   data += hash + "," + int.Max(ascension, cardData[hash.ToString()]) + "\n";
                                    cardData.Remove(hash.ToString());
                               }
                               else
                               {
-                                   data += hash + "," + serializableRun.Ascension + "\n";
+                                   data += hash + "," + ascension + "\n";
                               }
                          }
                     }
@@ -88,22 +94,30 @@ public class AscensionEditions
                {
                     if (cardData[cardName] == 10)
                     {
-                         ApplyShader(__instance, "_portrait");
-                         ApplyShader(__instance, "_portraitBorder");
-                         ApplyShader(__instance, "_ancientPortrait");
+                         ApplyShaderAll(__instance, "scenes/balatro_holo.gdshader");
                     }
-                    
+                    else if (cardData[cardName] == 11)
+                    {
+                         ApplyShaderAll(__instance, "scenes/balatro_poly.gdshader");
+                    }
                }
           }
 
-          private static void ApplyShader(NCard __instance, string fieldName)
+          private static void ApplyShaderAll(NCard __instance, string shaderPath)
+          {
+               ApplyShader(__instance, "_portrait",shaderPath);
+               ApplyShader(__instance, "_portraitBorder",shaderPath);
+               ApplyShader(__instance, "_ancientPortrait",shaderPath);
+          }
+
+          private static void ApplyShader(NCard __instance, string fieldName, string shaderPath)
           {
                var textRect = Traverse.Create(__instance).Field(fieldName).GetValue<TextureRect>();
                if (textRect == null)
                {
                     return;
                }
-               Shader shaderHolo = GD.Load<Shader>("scenes/balatro_holo.gdshader");
+               Shader shaderHolo = GD.Load<Shader>(shaderPath);
                if (__instance.Model.IsUpgraded)
                {
                     shaderHolo = GD.Load<Shader>("scenes/balatro_poly.gdshader");
