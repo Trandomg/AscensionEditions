@@ -118,10 +118,6 @@ public class AscensionEditions
                     return;
                }
                Shader shaderHolo = GD.Load<Shader>(shaderPath);
-               if (__instance.Model.IsUpgraded)
-               {
-                    shaderHolo = GD.Load<Shader>("scenes/balatro_poly.gdshader");
-               }
                ShaderMaterial shaderMaterial = new ShaderMaterial();
                shaderMaterial.Shader = shaderHolo;
                //shaderMaterial.SetShaderParameter();
