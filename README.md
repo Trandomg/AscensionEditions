@@ -14,6 +14,8 @@ You will see other players cards as holographic if __you__ have cleared Ascensio
 ### Installation 
 Create a folder named `mods` in the same directory as sts2.exe. Then unzip the contents of the release into that folder.
 Final structure should look like `...\Slay the Spire 2\mods\AscensionEditions`
+or
+Subscribe on the Steam Workshop.
 
 <br>
 
