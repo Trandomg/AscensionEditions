@@ -3,7 +3,6 @@ shader_type canvas_item;
 
 uniform float range = 1;      // @min=0.01 @max=2
 
-
 float hue(float s, float t, float h)
 {
 	float hs = mod(h, 1.)*6.;
@@ -50,6 +49,8 @@ vec4 HSL(vec4 c)
 void fragment() {
     vec4 tex = texture(TEXTURE,UV);
 	vec2 uv = UV*2.0;
+	
+	float width = 1.25 * float(textureSize(TEXTURE,0).x) - 1000.;;
 
     float low = min(tex.r, min(tex.g, tex.b));
     float high = max(tex.r, max(tex.g, tex.b));
@@ -59,13 +60,13 @@ void fragment() {
 
 	vec4 hsl = HSL(vec4(tex.r*saturation_fac, tex.g*saturation_fac, tex.b, tex.a));
 
-	float t = TIME*2.221 + TIME;
+	float t = TIME*0.821 + TIME;
 	vec2 floored_uv = uv;//(floor((uv*texture_details.ba)))/texture_details.ba;
-    vec2 uv_scaled_centered = (floored_uv - 0.5) * 250.;
+    vec2 uv_scaled_centered = (floored_uv - 0.5) * (width/11.);
 
-	vec2 field_part1 = uv_scaled_centered + 250.*vec2(sin(-t / 143.6340), cos(-t / 99.4324));
-	vec2 field_part2 = uv_scaled_centered + 250.*vec2(cos( t / 53.1532),  cos( t / 61.4532));
-	vec2 field_part3 = uv_scaled_centered + 250.*vec2(sin(-t / 87.53218), sin(-t / 49.0000));
+	vec2 field_part1 = uv_scaled_centered + (width/20.)*vec2(sin(-t / 143.6340), cos(-t / 99.4324));
+	vec2 field_part2 = uv_scaled_centered + (width/20.)*vec2(cos( t / 53.1532),  cos( t / 61.4532));
+	vec2 field_part3 = uv_scaled_centered + (width/20.)*vec2(sin(-t / 87.53218), sin(-t / 49.0000));
 
     float field = (1.+ (
         cos(length(field_part1) / 19.483) + sin(length(field_part2) / 33.155) * cos(field_part2.y / 15.73) +
@@ -75,10 +76,14 @@ void fragment() {
 	hsl.x = hsl.x+ res + TIME*0.04;
 	hsl.y = min(0.6,hsl.y+0.5);
 
+
     tex.rgb = RGB(hsl).rgb;
 
 	if (tex[3] < 0.7)
 		tex[3] = tex[3]/3.;
 
+	vec3 white_map = (1.0-vec3(smoothstep((0),length(COLOR.rgb),(0.6))))*2.0+0.1;
+	COLOR.rgb = mix(COLOR.rgb,tex.rgb,(white_map));
     COLOR += tex;
+	//COLOR.rgb = white_map;
 }

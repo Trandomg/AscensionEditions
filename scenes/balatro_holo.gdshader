@@ -47,16 +47,16 @@ vec4 HSL(vec4 c)
 
 void fragment() {
 	vec4 tex = texture(TEXTURE,VERTEX);
-
     vec4 hsl = HSL(0.5*tex + 0.5*vec4(0.,0.,1.,tex.a));
+	float width = 1.25 * float(textureSize(TEXTURE,0).x) - 1000.;
 
 	float t = TIME*8.221;
-	vec2 floored_uv = UV*5.0;// (floor((uv*texture_details.ba)))/texture_details.ba;
-    vec2 uv_scaled_centered = (floored_uv - 0.5) * 250.;
+	vec2 floored_uv = UV;// (floor((uv*texture_details.ba)))/texture_details.ba;
+    vec2 uv_scaled_centered = (floored_uv - 0.5) * width;
 
-	vec2 field_part1 = uv_scaled_centered + 50.*vec2(sin(-t / 143.6340), cos(-t / 99.4324));
-	vec2 field_part2 = uv_scaled_centered + 50.*vec2(cos( t / 53.1532),  cos( t / 61.4532));
-	vec2 field_part3 = uv_scaled_centered + 50.*vec2(sin(-t / 87.53218), sin(-t / 49.0000));
+	vec2 field_part1 = uv_scaled_centered + (width / 40.)*vec2(sin(-t / 143.6340), cos(-t / 99.4324));
+	vec2 field_part2 = uv_scaled_centered + (width / 40.)*vec2(cos( t / 53.1532),  cos( t / 61.4532));
+	vec2 field_part3 = uv_scaled_centered + (width / 40.)*vec2(sin(-t / 87.53218), sin(-t / 49.0000));
 
     float field = (1.+ (
         cos(length(field_part1) / 19.483) + sin(length(field_part2) / 33.155) * cos(field_part2.y / 15.73) +
@@ -66,29 +66,31 @@ void fragment() {
 
 	float low = min(tex.r, min(tex.g, tex.b));
     float high = max(tex.r, max(tex.g, tex.b));
-	float delta = 0.2+0.3*(high- low) + 0.1*high;
+	float delta = 0.2+0.3*(high - low) + 0.1*high;
 
-	float gridsize = 0.79;
+	float gridsize = width/544.;//7.35;
     float fac = 0.5*max(max(max(0., 7.*abs(cos(UV.x*gridsize*20.))-6.),max(0., 7.*cos(UV.y*gridsize*45. + UV.x*gridsize*20.)-6.)), max(0., 7.*cos(UV.y*gridsize*45. - UV.x*gridsize*20.)-6.));
 
 	hsl.x = hsl.x + res + fac;
 	hsl.y = hsl.y*1.3;
 	hsl.z = hsl.z*0.6+0.4;
 
-    tex =(1.-delta)*tex + delta*RGB(hsl)*vec4(0.9,0.8,1.2,tex.a);
+    tex = (0.-delta)*tex + delta*RGB(hsl)*vec4(0.9,0.8,1.2,tex.a);
 
 
 	if (tex[3] < 0.7)
 		tex[3] = tex[3]/3.;
 
+
 	vec3 white_map = (1.0-vec3(smoothstep((0),length(COLOR.rgb),(0.6))))*2.0;
-	vec3 shifting_color = vec3(clamp(fract(sin(exp(UV*3.0)+TIME)/2.0+0.5),0.2,1.0),0.5);
 	float shifting_white = (-abs(sin(2.0*UV.x+UV.y+TIME))+1.0);
 
 	COLOR.rgb = mix(COLOR.rgb,tex.rgb,(white_map*shifting_white)/2.0);
     COLOR += tex;
+
 	//COLOR.rgb = shifting_color;
 }
+
 
 
 

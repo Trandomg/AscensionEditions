@@ -107,7 +107,17 @@
 
     <ItemGroup>
       <Content Include="AscensionEditions\mod_image.png" />
-      <Content Include="AscensionEditions\mod_image.png.import" />
+      <Content Include="scenes\balatro_holo.gdshader" />
+      <Content Include="scenes\balatro_holo.gdshader.uid" />
+      <Content Include="scenes\balatro_poly.gdshader" />
+      <Content Include="scenes\balatro_poly.gdshader.uid" />
+      <Content Include="scenes\card_atlas_0.png-6b947739e98d17beac01a23ccc9a95cd.bptc.ctex" />
+      <Content Include="scenes\card_atlas_0.png-6b947739e98d17beac01a23ccc9a95cd.bptc.ctex.uid" />
+      <Content Include="scenes\holo.gdshader" />
+      <Content Include="scenes\holo.gdshader.uid" />
+      <Content Include="scenes\holographic.tscn" />
+      <Content Include="scenes\Screenshot 2026-05-24 190604.png" />
+      <Content Include="scenes\Screenshot 2026-05-24 190604.png.import" />
     </ItemGroup>
 
     <Target Name="CheckDependencyPaths">

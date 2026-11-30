@@ -21,7 +21,7 @@ public class AscensionEditions
           {
                bool flag1 = serializableRun.Players.Count == 1;
                bool flag2 = serializableRun.GameMode == GameMode.Daily;
-               bool flag3 = serializableRun.GameMode == GameMode.Custom;
+               bool flag3 = serializableRun.IsCustomGame;
                SerializablePlayer? serializablePlayer;
                if (flag1)
                {
@@ -88,8 +88,6 @@ public class AscensionEditions
                {
                     if (cardData[cardName] == 10)
                     {
-                         
-
                          ApplyShader(__instance, "_portrait");
                          ApplyShader(__instance, "_portraitBorder");
                          ApplyShader(__instance, "_ancientPortrait");
@@ -112,7 +110,7 @@ public class AscensionEditions
                }
                ShaderMaterial shaderMaterial = new ShaderMaterial();
                shaderMaterial.Shader = shaderHolo;
-        
+               //shaderMaterial.SetShaderParameter();
                ShaderMaterial material = new() { Shader = shaderHolo };
                textRect.Material = material;
 
